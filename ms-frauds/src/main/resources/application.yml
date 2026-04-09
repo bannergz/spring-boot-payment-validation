@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: ms-frauds
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8081
+
+app:
+  kafka:
+    topics:
+      transaction-validation-request: transaction-validation-request
+      transaction-validation-response: transaction-validation-response
+    schema-registry-url: http://localhost:8085
+  fraud:
+    max-value-threshold: 1000

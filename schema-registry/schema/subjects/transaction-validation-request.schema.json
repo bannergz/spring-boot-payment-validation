@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "title": "TransactionValidationRequest",
+  "properties": {
+    "eventId": { "type": "string" },
+    "eventTimestamp": { "type": "string", "format": "date-time" },
+    "eventType": { "type": "string", "enum": ["TRANSACTION_CREATED", "TRANSACTION_UPDATED"] },
+    "transaction": {
+      "type": "object",
+      "properties": {
+        "transactionExternalId": { "type": "string" },
+        "transactionType": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "number" },
+            "name": { "type": "string" }
+          },
+          "required": ["id", "name"]
+        },
+        "transactionStatus": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "number" },
+            "name": { "type": "string" }
+          },
+          "required": ["id", "name"]
+        },
+        "value": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["transactionExternalId", "transactionType", "transactionStatus", "value", "createdAt"]
+    }
+  },
+  "required": ["eventId", "eventTimestamp", "eventType", "transaction"]
+}

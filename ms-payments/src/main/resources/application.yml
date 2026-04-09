@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: ms-payments
+  threads:
+    virtual:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+app:
+  kafka:
+    topics:
+      transaction-validation-request: transaction-validation-request
+      transaction-validation-response: transaction-validation-response
+    schema-registry-url: http://localhost:8085
